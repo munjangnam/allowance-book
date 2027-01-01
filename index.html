@@ -339,6 +339,18 @@
   .save-note{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:10px;word-break:keep-all}
   .save-card .link-btn{margin-top:8px}
 
+  /* ---------- 용돈 마을 배경화면 ---------- */
+  .wp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+  .wp-tile{display:flex;flex-direction:column;gap:6px;min-width:0;padding:0;border:0;border-radius:16px;background:transparent;text-align:left}
+  .wp-pic{display:block;border-radius:14px;overflow:hidden;border:1.5px solid var(--line);background:#F4ECDD;aspect-ratio:9/16;box-shadow:0 3px 10px rgba(90,70,35,.10)}
+  .wp-pic img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .wp-cap{display:flex;align-items:flex-end;justify-content:space-between;gap:5px;padding:0 2px;min-height:24px}
+  .wp-cap b{font-family:var(--f-jua);font-weight:400;font-size:15px;line-height:1.25;color:var(--ink);word-break:keep-all}
+  .wp-cap svg{width:19px;height:19px;flex:0 0 auto;color:var(--navy)}
+  .wp-tile:active .wp-pic{transform:translateY(1px);border-color:var(--navy)}
+  .wp-tile[disabled]{opacity:.6}
+  .wp-note{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:10px;word-break:keep-all}
+
   /* ---------- 만든 아저씨에게 자랑 · 건의 ---------- */
   .share-btns{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
   .share-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:8px 12px;border-radius:16px;border:1.6px solid var(--field);background:#fff;color:var(--navy);font-family:var(--f-jua);font-size:17.5px;line-height:1.2;text-align:center;word-break:keep-all}
@@ -663,6 +675,21 @@
   var STICKER_SRC = {};
   STICKERS.forEach(function(s){ STICKER_SRC[s.id] = 'stickers/' + s.id + '.png'; });
   function stickerSrc(v){ var s = normSticker(v); return s ? (STICKER_SRC[s] || '') : ''; }
+
+  // ---- 용돈 마을 배경화면 (4종 · 1080×1920 JPG) ----
+  // WP_DATA: 미니앱·단일 HTML에는 그림이 data URL로 들어 있어 화면에서 바로 저장되고,
+  // 웹(GitHub Pages) 빌드에서는 비어 있어 옆 폴더 wallpapers/의 파일을 쓴다(build.py가 채움).
+  var WALLPAPERS = [
+    {id:'wp01', file:'wp01.jpg', title:'노을빛 용돈 마을',  dl:'우리 아이 용돈기입장_배경화면_01_노을빛_용돈마을.jpg'},
+    {id:'wp02', file:'wp02.jpg', title:'아침햇살 분수 광장', dl:'우리 아이 용돈기입장_배경화면_02_아침햇살_분수광장.jpg'},
+    {id:'wp03', file:'wp03.jpg', title:'봄날 벚꽃 시장',    dl:'우리 아이 용돈기입장_배경화면_03_봄날_벚꽃시장.jpg'},
+    {id:'wp04', file:'wp04.jpg', title:'별빛 야시장 축제',  dl:'우리 아이 용돈기입장_배경화면_04_별빛_야시장축제.jpg'}
+  ];
+  /*WP_DATA_START*/
+  var WP_DATA = {};
+  /*WP_DATA_END*/
+  function wallpaperById(id){ for(var i=0;i<WALLPAPERS.length;i++){ if(WALLPAPERS[i].id === id) return WALLPAPERS[i]; } return null; }
+  function wallpaperSrc(w){ return (w && WP_DATA[w.id]) || ('wallpapers/' + (w ? w.file : '')); }
   var TABS = [
     {id:'home',   label:'기록',   icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4.2L19 9.2 14.8 5 4 15.8V20z"/><path d="M13.4 6.4l4.2 4.2"/></svg>'},
     {id:'graph',  label:'그래프', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a8.8 8.8 0 1 0 8.8 8.8H12z"/><path d="M14.6 3.4a8.8 8.8 0 0 1 6 6h-6z"/></svg>'},
@@ -1096,6 +1123,20 @@
       + '<button class="link-btn" type="button" data-act="install-app">홈 화면에 앱처럼 추가하기</button>'
       + '</section>';
 
+    var wpCard = '<section class="card wp-card">'
+      + '<h2 class="sec">용돈 마을 배경화면<small>4종 · 눌러서 저장</small></h2>'
+      + '<div class="wp-grid">'
+      + WALLPAPERS.map(function(w){
+          return '<button class="wp-tile" type="button" data-act="save-wp" data-id="' + w.id + '" aria-label="' + esc(w.title) + ' 배경화면 저장">'
+            + '<span class="wp-pic"><img src="' + wallpaperSrc(w) + '" alt="" loading="lazy" decoding="async"></span>'
+            + '<span class="wp-cap"><b>' + esc(w.title) + '</b>'
+            +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5L12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>'
+            + '</span></button>';
+        }).join('')
+      + '</div>'
+      + '<p class="wp-note">마음에 드는 배경을 누르면 폰에 저장돼요. (1080×1920 JPG)</p>'
+      + '</section>';
+
     var shareCard = '<section class="card share-card">'
       + '<h2 class="sec">한마디 보내기<small>자랑 · 건의</small></h2>'
       + '<div class="share-btns">'
@@ -1166,6 +1207,7 @@
                 + '</div>')
       + '</section>'
       + saveCard
+      + wpCard
       + shareCard
       + '</div>';
 
@@ -2024,6 +2066,55 @@
     }, 30);
   }
 
+  // ---- 용돈 마을 배경화면 저장 ----
+  function base64ToBlob(dataUrl){
+    var parts = String(dataUrl).split(',');
+    var mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+    var bin = atob(parts[1]);
+    var len = bin.length, u8 = new Uint8Array(len);
+    for(var i = 0; i < len; i++) u8[i] = bin.charCodeAt(i);
+    return new Blob([u8], {type: mime});
+  }
+  function canvasJpegBlob(c){
+    return new Promise(function(resolve, reject){
+      if(!c.toBlob) return reject(new Error('no-toBlob'));
+      try{ c.toBlob(function(b){ if(b) resolve(b); else reject(new Error('empty-blob')); }, 'image/jpeg', 0.92); }catch(e){ reject(e); }
+    });
+  }
+  function saveWallpaper(btn){
+    if(!btn || btn.disabled) return;
+    var w = wallpaperById(btn.dataset.id);
+    if(!w) return;
+    var src = wallpaperSrc(w);
+    btn.disabled = true;
+    var done = function(ok){
+      btn.disabled = false;
+      if(ok) toast(w.title + ' 배경화면을 저장했어요!');
+      else toast('저장하지 못했어요. 다시 한 번 눌러 주세요.');
+    };
+    // 1) 앱·단일 HTML: 그림이 data URL로 들어 있으니 그대로 파일(Blob)로 만들어 저장
+    if(/^data:image\//.test(src)){
+      try{
+        downloadBlob(base64ToBlob(src), w.dl);
+        setTimeout(function(){ done(true); }, 50);
+        return;
+      }catch(e){ /* 아래 캔버스 방식으로 */ }
+    }
+    // 2) 웹(GitHub Pages): 같은 주소의 wallpapers/ 그림을 캔버스에 옮겨 JPG로 저장
+    loadImg(src).then(function(im){
+      if(!im) return null;
+      var c = document.createElement('canvas');
+      c.width = im.naturalWidth || 1080; c.height = im.naturalHeight || 1920;
+      var x = c.getContext('2d');
+      x.drawImage(im, 0, 0, c.width, c.height);
+      return canvasJpegBlob(c);
+    }).then(function(blob){
+      if(!blob){ done(false); return; }
+      downloadBlob(blob, w.dl);
+      done(true);
+    }).catch(function(){ done(false); });
+  }
+
   function doSaveBlank(btn){
     if(btn && btn.disabled) return;
     var label0 = btn && btn.querySelector('.save-lab') ? btn.querySelector('.save-lab').textContent : '';
@@ -2315,6 +2406,7 @@
     if(act === 'approve'){ approveNow(); return; }
     if(act === 'save-settle'){ doSaveSettle(el); return; }
     if(act === 'save-blank'){ doSaveBlank(el); return; }
+    if(act === 'save-wp'){ saveWallpaper(el); return; }
     if(act === 'open-brag'){ openShareSheet('brag'); return; }
     if(act === 'open-feedback'){ openShareSheet('feedback'); return; }
     if(act === 'copy-mail'){ copyMailAddr(el.dataset.which); return; }
