@@ -320,6 +320,28 @@
   .save-btn[disabled]{opacity:.62}
   .save-note{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:10px;word-break:keep-all}
   .save-card .link-btn{margin-top:8px}
+
+  /* ---------- 개발자에게 자랑 · 건의 ---------- */
+  .share-btns{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .share-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:8px 12px;border-radius:16px;border:1.6px solid var(--field);background:#fff;color:var(--navy);font-family:var(--f-jua);font-size:17.5px;line-height:1.2;text-align:center;word-break:keep-all}
+  .share-btn .sh-emo{font-size:19px;line-height:1;flex:0 0 auto}
+  .share-btn:active{background:#EEF4FB;transform:translateY(1px)}
+  .brag-hi{font-family:var(--f-jua);font-weight:400;font-size:18px;line-height:1.4;color:var(--ink);margin:2px 2px 12px;word-break:keep-all}
+  .brag-sum{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:4px 14px 2px;margin-bottom:10px}
+  .brag-sum .bs-m{font-family:var(--f-jua);font-size:16.5px;color:var(--navy);padding:9px 0 6px;border-bottom:1.5px dashed var(--line2)}
+  .brag-sum .srow{min-height:42px;font-size:15.5px;padding:3px 0}
+  .brag-sum .srow.total{margin-top:0;padding-top:8px}
+  .brag-sum .srow.total span{font-size:17px}
+  .brag-sum .srow.total b{font-size:20px}
+  .fb-list{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:4px 14px;margin-bottom:10px}
+  .fb-item{padding:10px 0;border-bottom:1.5px dashed var(--line2)}
+  .fb-item:last-child{border-bottom:0}
+  .fb-item b{display:block;font-family:var(--f-jua);font-weight:400;font-size:16.5px;color:var(--navy);line-height:1.3}
+  .fb-item span{display:block;font-size:13px;color:var(--muted);line-height:1.45;margin-top:1px;word-break:keep-all}
+  a.save-btn{text-decoration:none}
+  .save-btn.quiet{border:1.6px solid var(--field);color:var(--navy);font-size:17px;min-height:50px}
+  .mail-addr-box{margin-top:10px;background:#fff;border:1.5px dashed var(--field);border-radius:14px;padding:10px 12px;text-align:center;font-weight:700;font-size:15px;color:var(--ink2);word-break:break-all;user-select:all;-webkit-user-select:all}
+  .mail-note{font-size:13px;line-height:1.5;color:var(--muted);margin-top:10px;word-break:keep-all}
   .guide p{font-size:15px;line-height:1.6;color:var(--ink2);margin-bottom:12px;word-break:keep-all}
   .guide ul{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
   .guide li{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.45;color:var(--ink);word-break:keep-all}
@@ -925,6 +947,14 @@
       + '<button class="link-btn" type="button" data-act="install-app">홈 화면에 앱처럼 추가하기</button>'
       + '</section>';
 
+    var shareCard = '<section class="card share-card">'
+      + '<h2 class="sec">한마디 보내기<small>자랑 · 건의</small></h2>'
+      + '<div class="share-btns">'
+      +   '<button class="share-btn" type="button" data-act="open-brag"><span class="sh-emo" aria-hidden="true">🏆</span><span>개발자에게 자랑하기</span></button>'
+      +   '<button class="share-btn" type="button" data-act="open-feedback"><span class="sh-emo" aria-hidden="true">💡</span><span>개발자에게 건의하기</span></button>'
+      + '</div>'
+      + '</section>';
+
     var left = '<div class="col-a">'
       + '<section class="card">'
       +   '<h2 class="sec">' + ml + ' 정산</h2>'
@@ -938,6 +968,7 @@
       +   '</div>'
       + '</section>'
       + saveCard
+      + shareCard
       + '<section class="card">'
       +   '<h2 class="sec">저축 목표</h2>'
       +   '<div class="goal-row">'
@@ -1859,6 +1890,121 @@
   }
 
   // ======================================================================
+  //  개발자에게 자랑 · 건의 (Pickle Mail)
+  // ======================================================================
+  var MAIL_BRAG = 'munjangnam+brag@pickle.ai';
+  var MAIL_FEEDBACK = 'munjangnam+feedback@pickle.ai';
+  var ICON_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 11.5L12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>';
+  var ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="M4.5 7.5l7.5 5.6 7.5-5.6"/></svg>';
+  var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 7.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1.5"/></svg>';
+
+  function bragSummary(){
+    var t = totalsOf(S.entries);
+    var carry = carryFor(S.month);
+    return {t: t, carry: carry, balance: carry + t.net};
+  }
+  function bragMailHref(sm){
+    var mf = monthLabelFull(S.month);
+    var subject = '[용돈기입장 자랑] ' + mf + ' 정산';
+    var body = mf + ' 정산을 자랑해요!\n'
+      + '· 받은 돈: ' + won(sm.t.income) + '\n'
+      + '· 쓴 돈: ' + won(sm.t.expense) + '\n'
+      + '· 모은 돈: ' + won(sm.t.saved) + '\n'
+      + '· 남은 돈: ' + won(sm.balance) + '\n\n'
+      + '저장한 정산서 이미지를 첨부해 주세요!';
+    return 'mailto:' + MAIL_BRAG + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  function feedbackMailHref(){
+    var subject = '[용돈기입장 건의]';
+    var body = '좋았던 점: \n\n있었으면 하는 기능: \n\n불편한 점: ';
+    return 'mailto:' + MAIL_FEEDBACK + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  function bragSheetHTML(){
+    var sm = bragSummary();
+    var href = bragMailHref(sm);
+    return '<p class="brag-hi">이번 달 정산서를 저장해 자랑 메일로 보낼 수 있어요!</p>'
+      + '<div class="brag-sum">'
+      +   '<div class="bs-m">' + esc(monthLabelFull(S.month)) + ' 정산</div>'
+      +   '<div class="srow k-in"><span>받은 돈</span><b>' + won(sm.t.income) + '</b></div>'
+      +   '<div class="srow k-ex"><span>쓴 돈</span><b>' + won(sm.t.expense) + '</b></div>'
+      +   '<div class="srow k-sv"><span>모은 돈</span><b>' + won(sm.t.saved) + '</b></div>'
+      +   '<div class="srow total"><span>남은 돈</span><b>' + won(sm.balance) + '</b></div>'
+      + '</div>'
+      + '<button class="save-btn" type="button" data-act="save-settle">' + ICON_DOWN + '<span class="save-lab">이 달 정산서 이미지 저장</span></button>'
+      + '<a class="save-btn primary" id="bragMailLink" href="' + esc(href) + '">' + ICON_MAIL + '<span>자랑 메일 보내기</span></a>'
+      + '<button class="save-btn quiet" type="button" data-act="copy-mail" data-which="brag">' + ICON_COPY + '<span>메일 주소 복사</span></button>'
+      + '<div class="mail-addr-box">' + esc(MAIL_BRAG) + '</div>'
+      + '<p class="mail-note">메일 앱이 없는 폰이라면 ‘메일 주소 복사’로 주소를 복사해 두고 부모님께 보여 주세요. 저장한 정산서 이미지는 메일에 사진으로 첨부하면 돼요.</p>';
+  }
+  function feedbackSheetHTML(){
+    var href = feedbackMailHref();
+    return '<p class="brag-hi">좋았던 점이나 있었으면 하는 기능을 자유롭게 보내 주세요!</p>'
+      + '<div class="fb-list">'
+      +   '<div class="fb-item"><b>좋았던 점</b><span>이 용돈기입장이 좋았던 부분</span></div>'
+      +   '<div class="fb-item"><b>있었으면 하는 기능</b><span>이런 기능이 있으면 좋겠어요</span></div>'
+      +   '<div class="fb-item"><b>불편한 점</b><span>쓰면서 불편했던 부분</span></div>'
+      + '</div>'
+      + '<a class="save-btn primary" id="fbMailLink" href="' + esc(href) + '">' + ICON_MAIL + '<span>건의 메일 보내기</span></a>'
+      + '<button class="save-btn quiet" type="button" data-act="copy-mail" data-which="feedback">' + ICON_COPY + '<span>메일 주소 복사</span></button>'
+      + '<div class="mail-addr-box">' + esc(MAIL_FEEDBACK) + '</div>'
+      + '<p class="mail-note">메일 앱이 없는 폰이라면 ‘메일 주소 복사’로 주소를 복사해 두고 부모님께 보여 주세요. 건의 메일을 보내면 위 세 가지 항목이 본문에 미리 적혀 있어요.</p>';
+  }
+  function openShareSheet(kind){
+    F = null;
+    var brag = kind !== 'feedback';
+    $('#sheetTitle').textContent = brag ? '개발자에게 자랑하기' : '개발자에게 건의하기';
+    var sb = $('#sheetBody');
+    sb.innerHTML = brag ? bragSheetHTML() : feedbackSheetHTML();
+    sb.scrollTop = 0;
+    $('#sheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function fallbackCopyText(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try{ ta.setSelectionRange(0, text.length); }catch(e){}
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e2){ ok = false; }
+      if(ta.parentNode) ta.parentNode.removeChild(ta);
+      return !!ok;
+    }catch(e){ return false; }
+  }
+  function copyPlainText(text){
+    return new Promise(function(resolve){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        try{
+          navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(fallbackCopyText(text)); });
+          return;
+        }catch(e){ /* 폴백으로 */ }
+      }
+      resolve(fallbackCopyText(text));
+    });
+  }
+  function copyMailAddr(which){
+    var addr = which === 'feedback' ? MAIL_FEEDBACK : MAIL_BRAG;
+    copyPlainText(addr).then(function(ok){
+      if(ok){ toast('메일 주소를 복사했어요!'); return; }
+      // 두 방법 모두 안 되면 화면에 보이는 주소를 선택해 준다 (꾸욱 눌러 복사)
+      try{
+        var box = $('#sheetBody .mail-addr-box');
+        if(box && window.getSelection && document.createRange){
+          var rg = document.createRange();
+          rg.selectNodeContents(box);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(rg);
+        }
+      }catch(e){}
+      toast('주소를 꾹 눌러 복사해 주세요');
+    });
+  }
+
+  // ======================================================================
   //  홈 화면에 추가 (PWA)
   // ======================================================================
   var deferredInstall = null;
@@ -2003,6 +2149,9 @@
     if(act === 'approve'){ approveNow(); return; }
     if(act === 'save-settle'){ doSaveSettle(el); return; }
     if(act === 'save-blank'){ doSaveBlank(el); return; }
+    if(act === 'open-brag'){ openShareSheet('brag'); return; }
+    if(act === 'open-feedback'){ openShareSheet('feedback'); return; }
+    if(act === 'copy-mail'){ copyMailAddr(el.dataset.which); return; }
     if(act === 'install-app'){ doInstall(); return; }
     if(act === 'ask-unapprove'){
       openConfirm('도장을 다시 열까요?', '부모님 승인 도장과 다음 달 용돈 기록을 지워요.', '다시 열기', function(){
