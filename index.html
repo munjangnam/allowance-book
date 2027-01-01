@@ -321,7 +321,7 @@
   .save-note{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:10px;word-break:keep-all}
   .save-card .link-btn{margin-top:8px}
 
-  /* ---------- 개발자에게 자랑 · 건의 ---------- */
+  /* ---------- 만든 아저씨에게 자랑 · 건의 ---------- */
   .share-btns{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
   .share-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:8px 12px;border-radius:16px;border:1.6px solid var(--field);background:#fff;color:var(--navy);font-family:var(--f-jua);font-size:17.5px;line-height:1.2;text-align:center;word-break:keep-all}
   .share-btn .sh-emo{font-size:19px;line-height:1;flex:0 0 auto}
@@ -950,8 +950,8 @@
     var shareCard = '<section class="card share-card">'
       + '<h2 class="sec">한마디 보내기<small>자랑 · 건의</small></h2>'
       + '<div class="share-btns">'
-      +   '<button class="share-btn" type="button" data-act="open-brag"><span class="sh-emo" aria-hidden="true">🏆</span><span>개발자에게 자랑하기</span></button>'
-      +   '<button class="share-btn" type="button" data-act="open-feedback"><span class="sh-emo" aria-hidden="true">💡</span><span>개발자에게 건의하기</span></button>'
+      +   '<button class="share-btn" type="button" data-act="open-brag"><span class="sh-emo" aria-hidden="true">🏆</span><span>만든 아저씨에게 자랑하기</span></button>'
+      +   '<button class="share-btn" type="button" data-act="open-feedback"><span class="sh-emo" aria-hidden="true">💡</span><span>만든 아저씨에게 건의하기</span></button>'
       + '</div>'
       + '</section>';
 
@@ -968,7 +968,6 @@
       +   '</div>'
       + '</section>'
       + saveCard
-      + shareCard
       + '<section class="card">'
       +   '<h2 class="sec">저축 목표</h2>'
       +   '<div class="goal-row">'
@@ -1018,6 +1017,7 @@
                 + '<button class="approve-btn" type="button" data-act="approve">부모님 확인 · 다음 달 용돈 승인</button>'
                 + '</div>')
       + '</section>'
+      + shareCard
       + '</div>';
 
     return '<div class="cols">' + left + right + '</div>';
@@ -1890,7 +1890,7 @@
   }
 
   // ======================================================================
-  //  개발자에게 자랑 · 건의 (Pickle Mail)
+  //  만든 아저씨에게 자랑 · 건의 (Pickle Mail)
   // ======================================================================
   var MAIL_BRAG = 'munjangnam+brag@pickle.ai';
   var MAIL_FEEDBACK = 'munjangnam+feedback@pickle.ai';
@@ -1952,7 +1952,7 @@
   function openShareSheet(kind){
     F = null;
     var brag = kind !== 'feedback';
-    $('#sheetTitle').textContent = brag ? '개발자에게 자랑하기' : '개발자에게 건의하기';
+    $('#sheetTitle').textContent = brag ? '만든 아저씨에게 자랑하기' : '만든 아저씨에게 건의하기';
     var sb = $('#sheetBody');
     sb.innerHTML = brag ? bragSheetHTML() : feedbackSheetHTML();
     sb.scrollTop = 0;
