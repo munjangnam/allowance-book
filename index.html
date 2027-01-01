@@ -381,18 +381,12 @@
   .wp-tile[disabled]{opacity:.6}
   .wp-note{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:10px;word-break:keep-all}
 
-  /* ---------- 만든 아저씨에게 자랑 · 건의 ---------- */
+  /* ---------- 만든 아저씨에게 건의 ---------- */
   .share-btns{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
   .share-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:8px 12px;border-radius:16px;border:1.6px solid var(--field);background:#fff;color:var(--navy);font-family:var(--f-jua);font-size:17.5px;line-height:1.2;text-align:center;word-break:keep-all}
   .share-btn .sh-emo{font-size:19px;line-height:1;flex:0 0 auto}
   .share-btn:active{background:#EEF4FB;transform:translateY(1px)}
-  .brag-hi{font-family:var(--f-jua);font-weight:400;font-size:18px;line-height:1.4;color:var(--ink);margin:2px 2px 12px;word-break:keep-all}
-  .brag-sum{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:4px 14px 2px;margin-bottom:10px}
-  .brag-sum .bs-m{font-family:var(--f-jua);font-size:16.5px;color:var(--navy);padding:9px 0 6px;border-bottom:1.5px dashed var(--line2)}
-  .brag-sum .srow{min-height:42px;font-size:15.5px;padding:3px 0}
-  .brag-sum .srow.total{margin-top:0;padding-top:8px}
-  .brag-sum .srow.total span{font-size:17px}
-  .brag-sum .srow.total b{font-size:20px}
+  .fb-hi{font-family:var(--f-jua);font-weight:400;font-size:18px;line-height:1.4;color:var(--ink);margin:2px 2px 12px;word-break:keep-all}
   .fb-list{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:4px 14px;margin-bottom:10px}
   .fb-item{padding:10px 0;border-bottom:1.5px dashed var(--line2)}
   .fb-item:last-child{border-bottom:0}
@@ -461,7 +455,7 @@
 
   /* ---------- overlays ---------- */
   .overlay{position:fixed;inset:0;z-index:100;display:flex}
-  #sheet,#sendKidSheet,#bragSheet,#feedbackSheet,#textSheet,#saveFileSheet{align-items:flex-end;justify-content:center}
+  #sheet,#sendKidSheet,#feedbackSheet,#textSheet,#saveFileSheet{align-items:flex-end;justify-content:center}
   .sheet-back{position:absolute;inset:0;background:rgba(38,28,18,.46)}
   .sheet{position:relative;width:100%;max-width:560px;max-height:93vh;max-height:93dvh;background:var(--paper);border-radius:26px 26px 0 0;display:flex;flex-direction:column;box-shadow:0 -12px 40px rgba(0,0,0,.22);padding-bottom:env(safe-area-inset-bottom)}
   .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 8px;border-bottom:1.5px solid var(--line2);flex:0 0 auto}
@@ -588,35 +582,6 @@
   </div>
 </div>
 
-<!-- 만든 아저씨에게 자랑하기 시트 (메일 링크는 파일에 적힌 정적 앵커) -->
-<div class="overlay" id="bragSheet" hidden>
-  <div class="sheet-back" data-act="close-sheet"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bragTitle">
-    <div class="sheet-head">
-      <h2 id="bragTitle">만든 아저씨에게 자랑하기</h2>
-      <button class="x-btn" type="button" data-act="close-sheet" aria-label="닫기">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <div class="sheet-body" id="bragBody">
-      <p class="brag-hi">이번 달 정산서를 저장해 자랑 메일로 보낼 수 있어요!</p>
-      <div class="brag-sum">
-        <div class="bs-m" id="bragMonth">이번 달 정산</div>
-        <div class="srow k-in"><span>받은 돈</span><b id="bragIncome">0원</b></div>
-        <div class="srow k-ex"><span>쓴 돈</span><b id="bragExpense">0원</b></div>
-        <div class="srow k-sv"><span>모은 돈</span><b id="bragSaved">0원</b></div>
-        <div class="srow total"><span>남은 돈</span><b id="bragBalance">0원</b></div>
-      </div>
-      <button class="save-btn" type="button" data-act="save-settle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 11.5L12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg><span class="save-lab">이 달 정산서 이미지 저장</span></button>
-      <a class="save-btn primary" id="bragMailLink" href="mailto:munjangnam+brag@pickle.ai?subject=%5B%EC%9A%A9%EB%8F%88%EA%B8%B0%EC%9E%85%EC%9E%A5%20%EC%9E%90%EB%9E%91%5D%20%EC%9D%B4%EB%B2%88%20%EB%8B%AC%20%EC%A0%95%EC%82%B0&body=%EC%9D%B4%EB%B2%88%20%EB%8B%AC%20%EC%A0%95%EC%82%B0%EC%9D%84%20%EC%9E%90%EB%9E%91%ED%95%B4%EC%9A%94%21%0A%C2%B7%20%EB%B0%9B%EC%9D%80%20%EB%8F%88%3A%20%0A%C2%B7%20%EC%93%B4%20%EB%8F%88%3A%20%0A%C2%B7%20%EB%AA%A8%EC%9D%80%20%EB%8F%88%3A%20%0A%C2%B7%20%EB%82%A8%EC%9D%80%20%EB%8F%88%3A%20%0A%0A%EC%A0%80%EC%9E%A5%ED%95%9C%20%EC%A0%95%EC%82%B0%EC%84%9C%20%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%A5%BC%20%EC%B2%A8%EB%B6%80%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94%21"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="M4.5 7.5l7.5 5.6 7.5-5.6"/></svg><span>자랑 메일 보내기</span></a>
-      <button class="save-btn quiet" type="button" data-act="copy-mail" data-which="brag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 7.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1.5"/></svg><span>메일 주소 복사</span></button>
-      <p class="mail-hint">메일 앱이 바로 안 열리면, 아래 주소를 꾹 눌러 복사한 뒤 메일 앱에서 보내 주세요.</p>
-      <div class="mail-addr-box">munjangnam+brag@pickle.ai</div>
-      <p class="mail-note">메일 앱이 없는 폰이라면 ‘메일 주소 복사’로 주소를 복사해 두고 부모님께 보여 주세요. 저장한 정산서 이미지는 메일에 사진으로 첨부하면 돼요.</p>
-    </div>
-  </div>
-</div>
-
 <!-- 만든 아저씨에게 건의하기 시트 (메일 링크는 파일에 적힌 정적 앵커) -->
 <div class="overlay" id="feedbackSheet" hidden>
   <div class="sheet-back" data-act="close-sheet"></div>
@@ -628,14 +593,14 @@
       </button>
     </div>
     <div class="sheet-body" id="feedbackBody">
-      <p class="brag-hi">좋았던 점이나 있었으면 하는 기능을 자유롭게 보내 주세요!</p>
+      <p class="fb-hi">좋았던 점이나 있었으면 하는 기능을 자유롭게 보내 주세요!</p>
       <div class="fb-list">
         <div class="fb-item"><b>좋았던 점</b><span>이 용돈기입장이 좋았던 부분</span></div>
         <div class="fb-item"><b>있었으면 하는 기능</b><span>이런 기능이 있으면 좋겠어요</span></div>
         <div class="fb-item"><b>불편한 점</b><span>쓰면서 불편했던 부분</span></div>
       </div>
       <a class="save-btn primary" id="fbMailLink" href="mailto:munjangnam+feedback@pickle.ai?subject=%5B%EC%9A%A9%EB%8F%88%EA%B8%B0%EC%9E%85%EC%9E%A5%20%EA%B1%B4%EC%9D%98%5D&body=%EC%A2%8B%EC%95%98%EB%8D%98%20%EC%A0%90%3A%20%0A%0A%EC%9E%88%EC%97%88%EC%9C%BC%EB%A9%B4%20%ED%95%98%EB%8A%94%20%EA%B8%B0%EB%8A%A5%3A%20%0A%0A%EB%B6%88%ED%8E%B8%ED%95%9C%20%EC%A0%90%3A%20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="M4.5 7.5l7.5 5.6 7.5-5.6"/></svg><span>건의 메일 보내기</span></a>
-      <button class="save-btn quiet" type="button" data-act="copy-mail" data-which="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 7.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1.5"/></svg><span>메일 주소 복사</span></button>
+      <button class="save-btn quiet" type="button" data-act="copy-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 7.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1.5"/></svg><span>메일 주소 복사</span></button>
       <p class="mail-hint">메일 앱이 바로 안 열리면, 아래 주소를 꾹 눌러 복사한 뒤 메일 앱에서 보내 주세요.</p>
       <div class="mail-addr-box">munjangnam+feedback@pickle.ai</div>
       <p class="mail-note">메일 앱이 없는 폰이라면 ‘메일 주소 복사’로 주소를 복사해 두고 부모님께 보여 주세요. 건의 메일을 보내면 위 세 가지 항목이 본문에 미리 적혀 있어요.</p>
@@ -783,7 +748,8 @@
     return null;
   }
   var STICKER_SRC = {};
-  ALL_STICKERS.forEach(function(s){ STICKER_SRC[s.id] = 'stickers/' + s.id + '.png'; });
+  var STICKER_DATA = {};
+  ALL_STICKERS.forEach(function(s){ STICKER_SRC[s.id] = STICKER_DATA[s.id] || ('stickers/' + s.id + '.png'); });
   function stickerSrc(v){ var s = normSticker(v); return s ? (STICKER_SRC[s] || '') : ''; }
 
   // ---- 용돈 마을 배경화면 (4종 · 1080×1920 JPG) ----
@@ -1234,9 +1200,8 @@
       + '</section>';
 
     var shareCard = '<section class="card share-card">'
-      + '<h2 class="sec">한마디 보내기<small>자랑 · 건의</small></h2>'
+      + '<h2 class="sec">만든 아저씨에게 한마디<small>건의 · 기능·스티커 요청</small></h2>'
       + '<div class="share-btns">'
-      +   '<button class="share-btn" type="button" data-act="open-brag"><span class="sh-emo" aria-hidden="true">🏆</span><span>만든 아저씨에게 자랑하기</span></button>'
       +   '<button class="share-btn" type="button" data-act="open-feedback"><span class="sh-emo" aria-hidden="true">💡</span><span>만든 아저씨에게 건의하기</span></button>'
       + '</div>'
       + '</section>';
@@ -1746,12 +1711,12 @@
   }
 
   function anySheetOpen(){
-    var sels = ['#sheet', '#sendKidSheet', '#bragSheet', '#feedbackSheet', '#textSheet', '#saveFileSheet'];
+    var sels = ['#sheet', '#sendKidSheet', '#feedbackSheet', '#textSheet', '#saveFileSheet'];
     for(var i = 0; i < sels.length; i++){ var n = $(sels[i]); if(n && !n.hidden) return true; }
     return false;
   }
   function closeSheet(){
-    var sels = ['#sheet', '#sendKidSheet', '#bragSheet', '#feedbackSheet', '#textSheet', '#saveFileSheet'];
+    var sels = ['#sheet', '#sendKidSheet', '#feedbackSheet', '#textSheet', '#saveFileSheet'];
     for(var i = 0; i < sels.length; i++){ var n = $(sels[i]); if(n) n.hidden = true; }
     document.body.style.overflow = '';
     F = null;
@@ -2269,7 +2234,7 @@
     var url;
     try{ url = URL.createObjectURL(blob); }catch(e){ return false; }
     // 다른 시트가 떠 있었으면 먼저 닫고 저장 미리보기만 보여 준다
-    var others = ['#sheet', '#sendKidSheet', '#bragSheet', '#feedbackSheet', '#textSheet'];
+    var others = ['#sheet', '#sendKidSheet', '#feedbackSheet', '#textSheet'];
     for(var i = 0; i < others.length; i++){ var n = $(others[i]); if(n) n.hidden = true; }
     F = null;
     // 이전 blob: URL은 다음 그림을 만들 때 정리한다 (공유 시트가 읽는 동안 지워지지 않게)
@@ -2526,34 +2491,16 @@
   }
 
   // ======================================================================
-  //  만든 아저씨에게 자랑 · 건의 (Pickle Mail)
+  //  만든 아저씨에게 건의 (Pickle Mail)
   // ======================================================================
-  var MAIL_BRAG = 'munjangnam+brag@pickle.ai';
   var MAIL_FEEDBACK = 'munjangnam+feedback@pickle.ai';
 
-  function bragSummary(){
-    var t = totalsOf(S.entries);
-    var carry = carryFor(S.month);
-    return {t: t, carry: carry, balance: carry + t.net};
-  }
-  // 자랑하기·건의하기 시트 본문(메일 링크 포함)은 <body>의 정적 DOM(#bragSheet · #feedbackSheet)에 있다.
+  // 건의하기 시트 본문(메일 링크 포함)은 <body>의 정적 DOM(#feedbackSheet)에 있다.
   // 메일 링크는 파일에 적힌 정적 앵커만 동작하므로, href는 JS로 만들거나 바꾸지 않는다.
-  function openShareSheet(kind){
+  function openFeedbackSheet(){
     F = null;
-    if(kind === 'feedback'){
-      var fb = $('#feedbackBody'); if(fb) fb.scrollTop = 0;
-      $('#feedbackSheet').hidden = false;
-    } else {
-      var sm = bragSummary();
-      var setTxt = function(id, v){ var n = $(id); if(n) n.textContent = v; };
-      setTxt('#bragMonth', monthLabelFull(S.month) + ' 정산');
-      setTxt('#bragIncome', won(sm.t.income));
-      setTxt('#bragExpense', won(sm.t.expense));
-      setTxt('#bragSaved', won(sm.t.saved));
-      setTxt('#bragBalance', won(sm.balance));
-      var bb = $('#bragBody'); if(bb) bb.scrollTop = 0;
-      $('#bragSheet').hidden = false;
-    }
+    var fb = $('#feedbackBody'); if(fb) fb.scrollTop = 0;
+    $('#feedbackSheet').hidden = false;
     document.body.style.overflow = 'hidden';
   }
   function fallbackCopyText(text){
@@ -2582,13 +2529,12 @@
       resolve(fallbackCopyText(text));
     });
   }
-  function copyMailAddr(which){
-    var addr = which === 'feedback' ? MAIL_FEEDBACK : MAIL_BRAG;
-    copyPlainText(addr).then(function(ok){
+  function copyMailAddr(){
+    copyPlainText(MAIL_FEEDBACK).then(function(ok){
       if(ok){ toast('메일 주소를 복사했어요!'); return; }
       // 두 방법 모두 안 되면 화면에 보이는 주소를 선택해 준다 (꾸욱 눌러 복사)
       try{
-        var box = $(which === 'feedback' ? '#feedbackBody .mail-addr-box' : '#bragBody .mail-addr-box');
+        var box = $('#feedbackBody .mail-addr-box');
         if(box && window.getSelection && document.createRange){
           var rg = document.createRange();
           rg.selectNodeContents(box);
@@ -2809,9 +2755,8 @@
     }
     if(act === 'txt-submit'){ submitTextSheet(); return; }
     if(act === 'txt-delete'){ deleteTextItem(); return; }
-    if(act === 'open-brag'){ openShareSheet('brag'); return; }
-    if(act === 'open-feedback'){ openShareSheet('feedback'); return; }
-    if(act === 'copy-mail'){ copyMailAddr(el.dataset.which); return; }
+    if(act === 'open-feedback'){ openFeedbackSheet(); return; }
+    if(act === 'copy-mail'){ copyMailAddr(); return; }
     if(act === 'install-app'){ doInstall(); return; }
     if(act === 'open-send-kid'){ openSendKid(); return; }
     if(act === 'share-kid-url'){ shareKidUrl(); return; }
