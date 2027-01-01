@@ -320,7 +320,7 @@
   .placed img{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(90,70,35,.20))}
   .placed.sel{z-index:2}
   .placed.sel::after{content:'';position:absolute;inset:-5px;border:2.5px dashed var(--navy);border-radius:14px;pointer-events:none}
-  .st-hint{font-family:var(--f-gaegu);font-size:18px;color:var(--ink2);margin:10px 2px 0;text-align:center;min-height:26px;line-height:1.3}
+  .st-hint{font-family:var(--f-gaegu);font-size:18px;color:var(--ink2);margin:10px 2px 0;text-align:center;min-height:26px;line-height:1.3;word-break:keep-all}
   .st-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
   .st-tools button{min-height:48px;border-radius:14px;border:1.5px solid var(--field);background:#fff;font-family:var(--f-jua);font-size:16.5px;color:var(--ink);padding:0 4px}
   .st-tools button.danger{border-color:#E8B5AE;color:var(--coral)}
@@ -329,6 +329,36 @@
   .st-btn{aspect-ratio:1/1;border-radius:16px;border:1.5px solid var(--line);background:#fff;padding:6px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(90,70,35,.05)}
   .st-btn img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;pointer-events:none}
   .st-btn.on{border-color:#E8532E;background:#FFF1EC;box-shadow:0 0 0 3px rgba(232,83,46,.18)}
+  .palette.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (min-width:900px){ .palette.three{grid-template-columns:repeat(6,minmax(0,1fr))} }
+  .diary-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+  .diary-actions .save-btn{margin-top:0;padding:8px 10px;font-size:17px;line-height:1.18;word-break:keep-all}
+  .diary-actions .txt-add{width:auto;padding:8px 13px;white-space:nowrap}
+  /* 보드 위 글씨 (꾸미기) */
+  .placed.text{width:max-content;max-width:86%;text-align:center;line-height:1.18;font-family:var(--f-jua);font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere;cursor:grab}
+  .placed.text.tp-sm{font-size:calc(var(--bw,360px) * .048)}
+  .placed.text.tp-md{font-size:calc(var(--bw,360px) * .062)}
+  .placed.text.tp-lg{font-size:calc(var(--bw,360px) * .082)}
+  .placed.text:active{opacity:.82}
+  /* ---------- 글씨 넣기 시트 ---------- */
+  .txt-form{display:flex;flex-direction:column;gap:14px}
+  .txt-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .txt-chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--field);background:#fff;font-size:15px;font-weight:700;color:var(--ink2)}
+  .txt-chip:active{background:#EEF4FB}
+  .txt-colors{display:flex;flex-wrap:wrap;gap:12px;padding:2px}
+  .txt-swatch{width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 1.5px var(--line);position:relative;flex:0 0 auto}
+  .txt-swatch.on{box-shadow:0 0 0 3px var(--navy)}
+  .txt-swatch.on::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:20px;font-weight:800;line-height:1}
+  .txt-sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .txt-size{min-height:48px;border-radius:14px;border:1.5px solid var(--field);background:#fff;font-family:var(--f-jua);font-size:17px;color:var(--ink2)}
+  .txt-size.on{border-color:var(--navy);background:#EEF4FB;color:var(--navy)}
+  .txt-prev{display:flex;align-items:center;justify-content:center;min-height:88px;padding:12px;border-radius:16px;border:1.5px dashed var(--line);background:#FFFEFA;overflow:hidden}
+  .txt-prev span{font-family:var(--f-jua);text-align:center;line-height:1.18;overflow-wrap:anywhere;max-width:100%}
+  .txt-prev .tp-sm{font-size:18px}
+  .txt-prev .tp-md{font-size:24px}
+  .txt-prev .tp-lg{font-size:32px}
+  .txt-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .txt-actions .btn.danger-line{margin-top:0}
 
   /* ---------- 종이 저장 · 홈 화면에 추가 ---------- */
   .save-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;margin-top:10px;padding:8px 12px;border-radius:16px;border:1.6px solid var(--navy);background:#fff;color:var(--navy);font-family:var(--f-jua);font-size:18.5px;line-height:1.2;text-align:center}
@@ -423,7 +453,7 @@
 
   /* ---------- overlays ---------- */
   .overlay{position:fixed;inset:0;z-index:100;display:flex}
-  #sheet,#sendKidSheet,#bragSheet,#feedbackSheet{align-items:flex-end;justify-content:center}
+  #sheet,#sendKidSheet,#bragSheet,#feedbackSheet,#textSheet{align-items:flex-end;justify-content:center}
   .sheet-back{position:absolute;inset:0;background:rgba(38,28,18,.46)}
   .sheet{position:relative;width:100%;max-width:560px;max-height:93vh;max-height:93dvh;background:var(--paper);border-radius:26px 26px 0 0;display:flex;flex-direction:column;box-shadow:0 -12px 40px rgba(0,0,0,.22);padding-bottom:env(safe-area-inset-bottom)}
   .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 8px;border-bottom:1.5px solid var(--line2);flex:0 0 auto}
@@ -605,6 +635,54 @@
   </div>
 </div>
 
+<!-- 꾸미기: 보드에 글씨 넣기/고치기 시트 -->
+<div class="overlay" id="textSheet" hidden>
+  <div class="sheet-back" data-act="close-sheet"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="textTitle">
+    <div class="sheet-head">
+      <h2 id="textTitle">글씨 넣기</h2>
+      <button class="x-btn" type="button" data-act="close-sheet" aria-label="닫기">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="txt-form">
+        <label class="fld"><span>넣을 문구</span>
+          <input type="text" id="txtInput" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="예: 이번 달 떡볶이 줄이기!">
+        </label>
+        <div class="txt-chips" role="group" aria-label="추천 문구">
+          <button type="button" class="txt-chip" data-act="txt-chip">이번 달 목표!</button>
+          <button type="button" class="txt-chip" data-act="txt-chip">아껴 쓰기 도전!</button>
+          <button type="button" class="txt-chip" data-act="txt-chip">저축왕 되자!</button>
+          <button type="button" class="txt-chip" data-act="txt-chip">고맙습니다</button>
+        </div>
+        <div class="fld"><span>글씨 색</span>
+          <div class="txt-colors" role="group" aria-label="글씨 색">
+            <button type="button" class="txt-swatch" data-act="txt-color" data-color="#1E2A4A" style="--c:#1E2A4A" aria-label="딥 네이비" aria-pressed="false"></button>
+            <button type="button" class="txt-swatch" data-act="txt-color" data-color="#D85A6B" style="--c:#D85A6B" aria-label="코랄 분홍" aria-pressed="false"></button>
+            <button type="button" class="txt-swatch" data-act="txt-color" data-color="#3E7C59" style="--c:#3E7C59" aria-label="세이지 그린" aria-pressed="false"></button>
+            <button type="button" class="txt-swatch" data-act="txt-color" data-color="#2E6EA6" style="--c:#2E6EA6" aria-label="스카이 블루" aria-pressed="false"></button>
+            <button type="button" class="txt-swatch" data-act="txt-color" data-color="#7A5230" style="--c:#7A5230" aria-label="따뜻한 브라운" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="fld"><span>글씨 크기</span>
+          <div class="txt-sizes" role="group" aria-label="글씨 크기">
+            <button type="button" class="txt-size" data-act="txt-size" data-size="sm" aria-pressed="false">작게</button>
+            <button type="button" class="txt-size" data-act="txt-size" data-size="md" aria-pressed="false">보통</button>
+            <button type="button" class="txt-size" data-act="txt-size" data-size="lg" aria-pressed="false">크게</button>
+          </div>
+        </div>
+        <div class="txt-prev" aria-hidden="true"><span id="txtPrev" class="tp-md">미리보기</span></div>
+        <p class="err" id="txtErr" hidden></p>
+        <div class="txt-actions">
+          <button type="button" class="btn primary" id="txtSubmit" data-act="txt-submit">넣기</button>
+          <button type="button" class="btn danger-line" id="txtDelete" data-act="txt-delete" hidden>삭제</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- 확인 모달 -->
 <div class="overlay" id="confirm" hidden>
   <div class="sheet-back" data-act="cf-no"></div>
@@ -654,15 +732,21 @@
     {id:'e01', label:'안녕?'}, {id:'e02', label:'뭐해?'}, {id:'e03', label:'좋아.'}, {id:'e04', label:'고마워.'},
     {id:'e05', label:'나 울어'}, {id:'e06', label:'배고파'}, {id:'e07', label:'그럴리가'}, {id:'e08', label:'아니야'},
     {id:'e09', label:'사랑해'}, {id:'e10', label:'허허'}, {id:'e11', label:'하하'}, {id:'e12', label:'호호'},
-    {id:'e13', label:'후후'}, {id:'e14', label:'커피좋아'}, {id:'e15', label:'맵찔이'}, {id:'e16', label:'L을 가져가'},
+    {id:'e13', label:'후후'}, {id:'e14', label:'커피좋아'}, {id:'e15', label:'맵찔이'}, {id:'e16', label:'아프지마'},
     {id:'e17', label:'나만 믿어'}, {id:'e18', label:'같이할래?'}, {id:'e19', label:'고민중'}, {id:'e20', label:'대단해'},
     {id:'e21', label:'멋지다'}, {id:'e22', label:'화났어'}, {id:'e23', label:'어쩌라고'}, {id:'e24', label:'됐거든'},
     {id:'e25', label:'그러지마'}, {id:'e26', label:'싫어'}, {id:'e27', label:'하지마'}, {id:'e28', label:'정신차려'},
     {id:'e29', label:'든든해'}, {id:'e30', label:'뒹굴뒹굴'}, {id:'e31', label:'설레여'}, {id:'e32', label:'무서워'},
     {id:'e33', label:'손 잡아'}, {id:'e34', label:'나 안아'}, {id:'e35', label:'빵 먹을래?'}, {id:'e36', label:'오늘도 화이팅!'}
   ];
+  // 이용자 요청 스티커 6종 (u01~u06 · 건의 메일로 추가된 젤리빈 시리즈)
+  var USER_STICKERS = [
+    {id:'u01', label:'L을 가져가'}, {id:'u02', label:'크림치즈허니'}, {id:'u03', label:'크리스 크로스'},
+    {id:'u04', label:'야채'}, {id:'u05', label:'셀카'}, {id:'u06', label:'메롱'}
+  ];
+  var ALL_STICKERS = STICKERS.concat(USER_STICKERS);
   var STICKER_MAP = {};
-  STICKERS.forEach(function(s){ STICKER_MAP[s.id] = s; });
+  ALL_STICKERS.forEach(function(s){ STICKER_MAP[s.id] = s; });
   // 옛 저장값 호환: '01'~'12' · 's01'~'s12'(옛 스티커 ID) → 'o01'~'o12'
   function normSticker(v){
     if(v == null || v === '') return null;
@@ -673,7 +757,7 @@
     return null;
   }
   var STICKER_SRC = {};
-  STICKERS.forEach(function(s){ STICKER_SRC[s.id] = 'stickers/' + s.id + '.png'; });
+  ALL_STICKERS.forEach(function(s){ STICKER_SRC[s.id] = 'stickers/' + s.id + '.png'; });
   function stickerSrc(v){ var s = normSticker(v); return s ? (STICKER_SRC[s] || '') : ''; }
 
   // ---- 용돈 마을 배경화면 (4종 · 1080×1920 JPG) ----
@@ -882,7 +966,7 @@
     else if(S.tab === 'graph') p.innerHTML = graphHTML();
     else if(S.tab === 'settle') p.innerHTML = settleHTML();
     else if(S.tab === 'annual') p.innerHTML = annualHTML();
-    else if(S.tab === 'deco') p.innerHTML = decoHTML();
+    else if(S.tab === 'deco'){ p.innerHTML = decoHTML(); hydrateBoardText(); }
     p.dataset.tab = S.tab;
   }
 
@@ -1123,20 +1207,6 @@
       + '<button class="link-btn" type="button" data-act="install-app">홈 화면에 앱처럼 추가하기</button>'
       + '</section>';
 
-    var wpCard = '<section class="card wp-card">'
-      + '<h2 class="sec">용돈 마을 배경화면<small>4종 · 눌러서 저장</small></h2>'
-      + '<div class="wp-grid">'
-      + WALLPAPERS.map(function(w){
-          return '<button class="wp-tile" type="button" data-act="save-wp" data-id="' + w.id + '" aria-label="' + esc(w.title) + ' 배경화면 저장">'
-            + '<span class="wp-pic"><img src="' + wallpaperSrc(w) + '" alt="" loading="lazy" decoding="async"></span>'
-            + '<span class="wp-cap"><b>' + esc(w.title) + '</b>'
-            +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5L12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>'
-            + '</span></button>';
-        }).join('')
-      + '</div>'
-      + '<p class="wp-note">마음에 드는 배경을 누르면 폰에 저장돼요. (1080×1920 JPG)</p>'
-      + '</section>';
-
     var shareCard = '<section class="card share-card">'
       + '<h2 class="sec">한마디 보내기<small>자랑 · 건의</small></h2>'
       + '<div class="share-btns">'
@@ -1207,7 +1277,6 @@
                 + '</div>')
       + '</section>'
       + saveCard
-      + wpCard
       + shareCard
       + '</div>';
 
@@ -1361,15 +1430,40 @@
   // ======================================================================
   //  꾸미기 탭 (스티커 보드)
   // ======================================================================
+  function wpCardHTML(){
+    return '<section class="card wp-card">'
+      + '<h2 class="sec">용돈 마을 배경화면<small>4종 · 눌러서 저장</small></h2>'
+      + '<div class="wp-grid">'
+      + WALLPAPERS.map(function(w){
+          return '<button class="wp-tile" type="button" data-act="save-wp" data-id="' + w.id + '" aria-label="' + esc(w.title) + ' 배경화면 저장">'
+            + '<span class="wp-pic"><img src="' + wallpaperSrc(w) + '" alt="" loading="lazy" decoding="async"></span>'
+            + '<span class="wp-cap"><b>' + esc(w.title) + '</b>'
+            +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5L12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>'
+            + '</span></button>';
+        }).join('')
+      + '</div>'
+      + '<p class="wp-note">마음에 드는 배경을 누르면 폰에 저장돼요. (1080×1920 JPG)</p>'
+      + '</section>';
+  }
+
   function decoHTML(){
     var board = '<div class="board-wrap"><div class="board" id="board">'
       + '<div class="board-cap">' + monthLabelFull(S.month) + ' 다이어리</div>'
       + S.decor.map(function(d){
+          if(isTextItem(d)){
+            return '<div class="placed text tp-' + esc(normTextSize(d.size)) + '" data-id="' + esc(d.id) + '" data-type="text" style="left:' + (Number(d.x) || 0) + '%;top:' + (Number(d.y) || 0) + '%;color:' + esc(normTextColor(d.color)) + '"></div>';
+          }
           var isSel = S.selId === d.id;
           return '<div class="placed' + (isSel ? ' sel' : '') + '" data-id="' + esc(d.id) + '" style="left:' + d.x + '%;top:' + d.y + '%;width:' + d.size + '%;--rot:' + d.rot + 'deg">'
             + '<img src="' + stickerSrc(d.s) + '" alt="" draggable="false"></div>';
         }).join('')
       + '<div class="board-tip">끌어서 옮겨 보세요</div>'
+      + '</div>'
+      + '<div class="diary-actions">'
+      +   '<button class="save-btn primary diary-save" type="button" data-act="save-diary">'
+      +     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5L12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>'
+      +     '<span class="save-lab">내 다이어리 저장하기</span></button>'
+      +   '<button class="save-btn quiet txt-add" type="button" data-act="open-text" aria-haspopup="dialog">+ 글씨 넣기</button>'
       + '</div>'
       + '<p class="st-hint" id="stHint">' + (S.picked ? '보드에서 붙일 곳을 눌러 주세요!' : '아래 스티커를 고르고, 보드에 붙여 보세요.') + '</p>'
       + (S.selId
@@ -1393,11 +1487,108 @@
       + (S.decor.length ? '<button class="link-btn" type="button" data-act="clear-decor">판 비우기</button>' : '')
       + '</section>';
 
-    return '<div class="cols deco"><div class="col-a">' + board + '</div><div class="col-b">' + palette + '</div></div>';
+    var userPalette = '<section class="card user-stk-card">'
+      + '<h2 class="sec">이용자 요청 스티커<small>6종 · 건의 메일로 추가됐어요</small></h2>'
+      + '<div class="palette three">'
+      + USER_STICKERS.map(function(s){
+          return '<button class="st-btn' + (S.picked === s.id ? ' on' : '') + '" type="button" data-act="pick-sticker" data-s="' + s.id + '" aria-label="' + esc(s.label) + ' 스티커">'
+            + '<img src="' + stickerSrc(s.id) + '" alt="' + esc(s.label) + '" loading="lazy" decoding="async"></button>';
+        }).join('')
+      + '</div>'
+      + '</section>';
+
+    return '<div class="cols deco"><div class="col-a">' + board + '</div><div class="col-b">' + palette + userPalette + wpCardHTML() + '</div></div>';
   }
 
   function saveDecor(){ STORE.set(KEY.decor(S.month), S.decor); }
   function newDecorId(){ return 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+
+  // ---- 보드 위 글씨(문구) — 스티커와 같은 decor 배열에 type:'text' 항목으로 저장 ----
+  var TXT_COLORS = ['#1E2A4A', '#D85A6B', '#3E7C59', '#2E6EA6', '#7A5230'];
+  var TXT_FRAC = {sm: 0.048, md: 0.062, lg: 0.082};   // 보드 너비 대비 글씨 크기
+  var TXT_FONT = "Jua, Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+  var T = null; // 글씨 시트 편집 상태 {id, color, size}
+  function isTextItem(d){ return !!(d && d.type === 'text'); }
+  function normTextColor(c){
+    var s = String(c == null ? '' : c).toUpperCase();
+    for(var i = 0; i < TXT_COLORS.length; i++){ if(TXT_COLORS[i].toUpperCase() === s) return TXT_COLORS[i]; }
+    return TXT_COLORS[0];
+  }
+  function normTextSize(s){ return (s === 'sm' || s === 'md' || s === 'lg') ? s : 'md'; }
+  function boardTextItems(){ return S.decor.filter(isTextItem); }
+  function hydrateBoardText(){
+    var b = $('#board');
+    if(!b) return;
+    try{ b.style.setProperty('--bw', Math.round(b.clientWidth) + 'px'); }catch(e){}
+    $$('#board .placed.text').forEach(function(el){
+      var d = S.decor.filter(function(x){ return x.id === el.dataset.id; })[0];
+      // 사용자 문구는 textContent로만 넣는다 (innerHTML 금지)
+      el.textContent = d ? String(d.text == null ? '' : d.text) : '';
+    });
+  }
+  function syncTextSheet(){
+    if(!T) return;
+    $$('.txt-swatch').forEach(function(b){
+      var on = String(b.dataset.color || '').toUpperCase() === T.color.toUpperCase();
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('.txt-size').forEach(function(b){
+      var on = b.dataset.size === T.size;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var pv = $('#txtPrev');
+    if(pv){
+      var inp = $('#txtInput');
+      var v = inp ? String(inp.value || '').trim() : '';
+      pv.textContent = v || '미리보기';
+      pv.style.color = T.color;
+      pv.className = 'tp-' + T.size;
+    }
+  }
+  function openTextSheet(id){
+    var it = null;
+    if(id) it = S.decor.filter(function(x){ return x.id === id && isTextItem(x); })[0] || null;
+    if(id && !it) return;
+    T = {id: it ? it.id : null, color: normTextColor(it ? it.color : TXT_COLORS[0]), size: normTextSize(it ? it.size : 'md')};
+    var ti = $('#textTitle'), sub = $('#txtSubmit'), del = $('#txtDelete'), inp = $('#txtInput'), er = $('#txtErr');
+    if(ti) ti.textContent = it ? '글씨 고치기' : '글씨 넣기';
+    if(sub) sub.textContent = it ? '고치기' : '넣기';
+    if(del) del.hidden = !it;
+    if(inp) inp.value = it ? String(it.text == null ? '' : it.text) : '';
+    if(er) er.hidden = true;
+    syncTextSheet();
+    var sh = $('#textSheet');
+    if(sh){ sh.hidden = false; var sb = sh.querySelector('.sheet-body'); if(sb) sb.scrollTop = 0; }
+    document.body.style.overflow = 'hidden';
+    if(!it) setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 80);
+  }
+  function submitTextSheet(){
+    if(!T) return;
+    var inp = $('#txtInput'), er = $('#txtErr');
+    var text = inp ? String(inp.value || '').trim().slice(0, 40) : '';
+    if(!text){
+      if(er){ er.textContent = '넣을 문구를 적어 주세요.'; er.hidden = false; }
+      if(inp){ try{ inp.focus(); }catch(e){} }
+      return;
+    }
+    if(T.id){
+      var it = S.decor.filter(function(x){ return x.id === T.id; })[0];
+      if(it){ it.text = text; it.color = T.color; it.size = T.size; }
+      saveDecor(); closeSheet(); renderPanel(); toast('글씨를 고쳤어요');
+    } else {
+      var count = boardTextItems().length;
+      S.decor.push({id: newDecorId(), type: 'text', text: text, color: T.color, size: T.size, x: 50, y: 44 + (count % 4) * 8});
+      S.selId = null; S.picked = null;
+      saveDecor(); closeSheet(); renderPanel(); toast('글씨를 넣었어요!');
+      var bd = $('#board');
+      if(bd){ try{ bd.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ try{ bd.scrollIntoView(); }catch(e2){} } }
+    }
+  }
+  function deleteTextItem(){
+    if(!T || !T.id) return;
+    S.decor = S.decor.filter(function(x){ return x.id !== T.id; });
+    saveDecor(); closeSheet(); renderPanel(); toast('글씨를 지웠어요');
+  }
 
   function addPlaced(sid, x, y){
     var d = {id: newDecorId(), s: sid, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, size: 21, rot: Math.round((Math.random() * 16 - 8))};
@@ -1457,6 +1648,14 @@
     if(!drag) return;
     var d0 = drag;
     drag = null;
+    var item = S.decor.filter(function(x){ return x.id === d0.id; })[0];
+    if(item && isTextItem(item)){
+      // 글씨: 끌어서 옮기면 저장, 그냥 탭하면 글씨 편집 시트를 연다
+      S.selId = null; S.picked = null;
+      if(d0.moved){ saveDecor(); renderPanel(); }
+      else { openTextSheet(item.id); }
+      return;
+    }
     if(d0.moved){
       S.selId = d0.id; S.picked = null;
       saveDecor();
@@ -1521,12 +1720,12 @@
   }
 
   function anySheetOpen(){
-    var sels = ['#sheet', '#sendKidSheet', '#bragSheet', '#feedbackSheet'];
+    var sels = ['#sheet', '#sendKidSheet', '#bragSheet', '#feedbackSheet', '#textSheet'];
     for(var i = 0; i < sels.length; i++){ var n = $(sels[i]); if(n && !n.hidden) return true; }
     return false;
   }
   function closeSheet(){
-    var sels = ['#sheet', '#sendKidSheet', '#bragSheet', '#feedbackSheet'];
+    var sels = ['#sheet', '#sendKidSheet', '#bragSheet', '#feedbackSheet', '#textSheet'];
     for(var i = 0; i < sels.length; i++){ var n = $(sels[i]); if(n) n.hidden = true; }
     document.body.style.overflow = '';
     F = null;
@@ -2115,6 +2314,127 @@
     }).catch(function(){ done(false); });
   }
 
+  // ---- 내 다이어리 저장하기 (모눈판 PNG 1080×1296) ----
+  var DIARY_W = 1080, DIARY_H = 1296;   // 보드 비율 5:6
+  function roundRectPath(x, X, Y, W, H, r){
+    r = Math.max(0, Math.min(r, W / 2, H / 2));
+    x.beginPath();
+    x.moveTo(X + r, Y);
+    x.lineTo(X + W - r, Y); x.arcTo(X + W, Y, X + W, Y + r, r);
+    x.lineTo(X + W, Y + H - r); x.arcTo(X + W, Y + H, X + W - r, Y + H, r);
+    x.lineTo(X + r, Y + H); x.arcTo(X, Y + H, X, Y + H - r, r);
+    x.lineTo(X, Y + r); x.arcTo(X, Y, X + r, Y, r);
+    x.closePath();
+  }
+  function wrapDiaryText(x, s, maxW){
+    var lines = [], cur = '';
+    var str = String(s == null ? '' : s);
+    for(var i = 0; i < str.length; i++){
+      var ch = str.charAt(i);
+      if(ch === '\n'){ lines.push(cur); cur = ''; continue; }
+      var t = cur + ch;
+      if(cur && x.measureText(t).width > maxW){ lines.push(cur); cur = ch; }
+      else cur = t;
+    }
+    if(cur || !lines.length) lines.push(cur);
+    return lines;
+  }
+  function drawDiary(x, d, imgs){
+    var W = DIARY_W, H = DIARY_H, k = W / 520;   // 화면 보드(최대 520px) 기준 배율
+    x.clearRect(0, 0, W, H);
+    x.save();
+    roundRectPath(x, 0, 0, W, H, 20 * k);
+    x.clip();
+    // 크림 바탕 + 모눈 선
+    x.fillStyle = '#FFFEFA';
+    x.fillRect(0, 0, W, H);
+    var step = 22 * k;
+    x.strokeStyle = 'rgba(31,58,95,.08)';
+    x.lineWidth = Math.max(1.8, 1.05 * k);
+    x.beginPath();
+    for(var gx = step; gx < W; gx += step){ x.moveTo(gx, 0); x.lineTo(gx, H); }
+    for(var gy = step; gy < H; gy += step){ x.moveTo(0, gy); x.lineTo(W, gy); }
+    x.moveTo(0.8 * k, 0); x.lineTo(0.8 * k, H);
+    x.moveTo(0, 0.8 * k); x.lineTo(W, 0.8 * k);
+    x.stroke();
+    // 상단 제목
+    x.font = '400 ' + Math.round(20 * k) + 'px Gaegu, "Nanum Pen", ' + TXT_FONT;
+    x.fillStyle = '#B9AB93';
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    x.fillText(d.cap, 14 * k, 26 * k);
+    // 붙인 스티커 · 글씨 (화면과 같은 순서·위치·크기·각도로 그린다)
+    (d.decor || []).forEach(function(p){
+      if(isTextItem(p)){
+        var fr = TXT_FRAC[normTextSize(p.size)] || TXT_FRAC.md;
+        var fs = fr * W;
+        x.save();
+        x.font = '400 ' + fs.toFixed(1) + 'px ' + TXT_FONT;
+        x.textAlign = 'center'; x.textBaseline = 'middle';
+        x.fillStyle = normTextColor(p.color);
+        var lines = wrapDiaryText(x, p.text, W * 0.86);
+        var lh = fs * 1.18;
+        var cx = (Number(p.x) || 0) / 100 * W;
+        var cy = (Number(p.y) || 0) / 100 * H;
+        var y0 = cy - (lines.length - 1) * lh / 2;
+        for(var li = 0; li < lines.length; li++) x.fillText(lines[li], cx, y0 + li * lh);
+        x.restore();
+        return;
+      }
+      var sid = normSticker(p.s); var im = sid && imgs ? imgs[sid] : null;
+      if(!im) return;
+      var iw = im.naturalWidth || im.width || 1, ih = im.naturalHeight || im.height || 1;
+      var w = (Number(p.size) || 21) / 100 * W;
+      var h = w * ih / iw;
+      x.save();
+      x.translate((Number(p.x) || 0) / 100 * W, (Number(p.y) || 0) / 100 * H);
+      x.rotate((Number(p.rot) || 0) * Math.PI / 180);
+      x.shadowColor = 'rgba(90,70,35,.22)';
+      x.shadowBlur = 4 * k;
+      x.shadowOffsetY = 3 * k;
+      x.drawImage(im, -w / 2, -h / 2, w, h);
+      x.restore();
+    });
+    x.restore();
+    // 모서리 둥근 테두리
+    x.save();
+    x.strokeStyle = '#EADFCB';
+    x.lineWidth = 2 * k;
+    roundRectPath(x, k, k, W - 2 * k, H - 2 * k, 20 * k - k);
+    x.stroke();
+    x.restore();
+  }
+  function doSaveDiary(btn){
+    if(btn && btn.disabled) return;
+    var lab = btn ? btn.querySelector('.save-lab') : null;
+    var label0 = lab ? lab.textContent : '';
+    saveBtnBusy(btn, true, '다이어리를 그리는 중…');
+    var d = {m: safeMonth(S.month), cap: monthLabelFull(S.month) + ' 다이어리', decor: S.decor.slice()};
+    var sids = [];
+    d.decor.forEach(function(p){ if(isTextItem(p)) return; var s = normSticker(p.s); if(s && sids.indexOf(s) < 0) sids.push(s); });
+    setTimeout(function(){
+      Promise.all(sids.map(function(s){ return loadImg(stickerSrc(s)).then(function(im){ return [s, im]; }); }))
+        .then(function(pairs){
+          var imgs = {};
+          pairs.forEach(function(p){ if(p[1]) imgs[p[0]] = p[1]; });
+          var c = document.createElement('canvas'); c.width = DIARY_W; c.height = DIARY_H;
+          try{ drawDiary(c.getContext('2d'), d, imgs); }
+          catch(err){
+            // 캔버스가 외부 그림 때문에 잠겼으면 글씨·모눈만이라도 한 번 더
+            var c2 = document.createElement('canvas'); c2.width = DIARY_W; c2.height = DIARY_H;
+            drawDiary(c2.getContext('2d'), d, {});
+            c = c2;
+          }
+          return canvasBlob(c);
+        })
+        .then(function(blob){
+          downloadBlob(blob, '우리 아이 용돈기입장_다이어리_' + d.m + '.png');
+          toast('다이어리를 저장했어요!');
+        })
+        .catch(function(){ toast('저장하지 못했어요. 다시 한 번 눌러 주세요.'); })
+        .then(function(){ saveBtnBusy(btn, false, label0); });
+    }, 30);
+  }
+
   function doSaveBlank(btn){
     if(btn && btn.disabled) return;
     var label0 = btn && btn.querySelector('.save-lab') ? btn.querySelector('.save-lab').textContent : '';
@@ -2407,6 +2727,18 @@
     if(act === 'save-settle'){ doSaveSettle(el); return; }
     if(act === 'save-blank'){ doSaveBlank(el); return; }
     if(act === 'save-wp'){ saveWallpaper(el); return; }
+    if(act === 'save-diary'){ doSaveDiary(el); return; }
+    if(act === 'open-text'){ openTextSheet(null); return; }
+    if(act === 'txt-color'){ if(T){ T.color = normTextColor(el.dataset.color); syncTextSheet(); } return; }
+    if(act === 'txt-size'){ if(T){ T.size = normTextSize(el.dataset.size); syncTextSheet(); } return; }
+    if(act === 'txt-chip'){
+      var inpT = $('#txtInput');
+      if(inpT){ inpT.value = String(el.textContent || '').trim().slice(0, 40); }
+      syncTextSheet();
+      return;
+    }
+    if(act === 'txt-submit'){ submitTextSheet(); return; }
+    if(act === 'txt-delete'){ deleteTextItem(); return; }
     if(act === 'open-brag'){ openShareSheet('brag'); return; }
     if(act === 'open-feedback'){ openShareSheet('feedback'); return; }
     if(act === 'copy-mail'){ copyMailAddr(el.dataset.which); return; }
@@ -2452,7 +2784,7 @@
       return;
     }
     if(act === 'clear-decor'){
-      openConfirm('판을 비울까요?', '이 달에 붙인 스티커를 모두 뗄게요.', '비우기', function(){
+      openConfirm('판을 비울까요?', '이 달에 붙인 스티커와 글씨를 모두 지울게요.', '비우기', function(){
         S.decor = []; S.selId = null; saveDecor(); renderPanel(); toast('판을 비웠어요');
       });
       return;
@@ -2477,6 +2809,7 @@
     }
     if(t.id === 'apprMemo'){ S.apprMemo = t.value; }
     if(t.id === 'pledge'){ S.note.pledge = t.value; saveNote(); }
+    if(t.id === 'txtInput'){ syncTextSheet(); var erT = $('#txtErr'); if(erT) erT.hidden = true; }
   });
   document.addEventListener('change', function(e){
     var t = e.target;
@@ -2486,6 +2819,7 @@
   });
 
   document.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && e.target && e.target.id === 'txtInput'){ e.preventDefault(); submitTextSheet(); return; }
     if(e.key === 'Escape'){
       if(!$('#confirm').hidden) closeConfirm();
       else if(anySheetOpen()) closeSheet();
@@ -2502,6 +2836,10 @@
   window.addEventListener('pointermove', onPointerMove);
   window.addEventListener('pointerup', onPointerUp);
   window.addEventListener('pointercancel', function(){ if(drag){ drag = null; } });
+  window.addEventListener('resize', function(){
+    var b = $('#board');
+    if(b){ try{ b.style.setProperty('--bw', Math.round(b.clientWidth) + 'px'); }catch(e){} }
+  });
 
   // ======================================================================
   //  시작
