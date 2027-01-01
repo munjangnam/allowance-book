@@ -936,7 +936,7 @@
     var ml = monthLabel(S.month);
 
     var saveCard = '<section class="card save-card">'
-      + '<h2 class="sec">종이로 저장하기<small>A4 PNG · 인쇄 OK</small></h2>'
+      + '<h2 class="sec">저장하기<small>A4 PNG · 인쇄 OK</small></h2>'
       + '<button class="save-btn primary" type="button" data-act="save-settle">'
       +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 11.5L12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>'
       +   '<span class="save-lab">이 달 정산서 저장</span></button>'
@@ -967,7 +967,6 @@
       +     '<div class="srow total"><span>＝ 남은 돈</span><b>' + won(balance) + '</b></div>'
       +   '</div>'
       + '</section>'
-      + saveCard
       + '<section class="card">'
       +   '<h2 class="sec">저축 목표</h2>'
       +   '<div class="goal-row">'
@@ -1017,6 +1016,7 @@
                 + '<button class="approve-btn" type="button" data-act="approve">부모님 확인 · 다음 달 용돈 승인</button>'
                 + '</div>')
       + '</section>'
+      + saveCard
       + shareCard
       + '</div>';
 
