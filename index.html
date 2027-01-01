@@ -380,7 +380,10 @@
   .send-hero .send-priv{margin-top:9px;background:#fff;border-radius:13px;padding:9px 12px;font-size:14.5px;line-height:1.5;color:var(--ink)}
   .send-hero .send-priv b{font-weight:800;color:var(--navy)}
   .send-url{margin-bottom:10px;background:#fff;border:1.5px dashed var(--field);border-radius:14px;padding:12px;text-align:center;font-weight:700;font-size:13.5px;line-height:1.45;color:var(--navy);word-break:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;letter-spacing:0}
-  .send-btns{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-bottom:16px}
+  .send-btns{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-bottom:10px}
+  .send-btns .send-web{height:52px;min-height:52px;padding:0 12px}
+  .send-tip{margin:0 0 10px;background:#FBF7EE;border-radius:13px;padding:10px 12px;font-size:13.5px;line-height:1.5;color:var(--ink2);word-break:keep-all;text-align:left}
+  .send-tip b{font-weight:800;color:var(--navy)}
   .send-h{font-family:var(--f-jua);font-weight:400;font-size:17.5px;line-height:1.3;color:var(--ink);margin:0 2px 8px;word-break:keep-all}
   .send-how{list-style:none;margin:0 0 11px;padding:0;display:flex;flex-direction:column;gap:8px}
   .send-how li{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14.5px;line-height:1.55;color:var(--ink);word-break:keep-all}
@@ -2125,6 +2128,7 @@
   var KID_URL_HTML = 'https://munjangnam.github.io/<wbr>allowance-<wbr>book/'; // 주소 박스용: 글자 넣지 않는 줄바꿈 자리
   var KID_SHARE_TEXT = '피클 없이 폰에 바로 추가해 쓸 수 있는 용돈기입장이에요!';
   var ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5V3.8"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M6.2 11.8v6.4a2 2 0 0 0 2 2h7.6a2 2 0 0 0 2-2v-6.4"/></svg>';
+  var ICON_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13.5v5a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/><path d="M14.5 3.5H20.5V9.5"/><path d="M10.5 14L20.5 4"/></svg>';
 
   function sendKidSheetHTML(){
     return '<div class="send">'
@@ -2133,11 +2137,13 @@
       +   '<p>아래 웹 주소를 아이 폰으로 보내 주시면, 아이 폰에서 일반 용돈기입장 앱처럼 혼자 쓸 수 있어요.</p>'
       +   '<p class="send-priv">모든 기록은 <b>아이 폰 안에만</b> 저장되고, 외부나 부모님 기기로 자동 전송되지 않아요.</p>'
       + '</div>'
-      + '<div class="send-url" id="sendUrlBox" aria-label="용돈기입장 웹 주소">' + KID_URL_HTML + '</div>'
       + '<div class="send-btns">'
-      +   '<button class="save-btn primary" type="button" data-act="share-kid-url">' + ICON_SHARE + '<span>링크 공유하기</span></button>'
+      +   '<a href="https://munjangnam.github.io/allowance-book/" class="save-btn primary send-web" target="_blank" rel="noopener noreferrer">' + ICON_OPEN + '<span>웹 브라우저로 열기</span></a>'
+      +   '<button class="save-btn quiet" type="button" id="sendShareBtn" data-act="share-kid-url" hidden>' + ICON_SHARE + '<span>링크 공유하기</span></button>'
       +   '<button class="save-btn quiet" type="button" data-act="copy-kid-url">' + ICON_COPY + '<span>주소 복사</span></button>'
       + '</div>'
+      + '<p class="send-tip" id="sendShareTip" hidden>이 화면에서는 공유·복사가 막혀 있어요. 위 <b>웹 브라우저로 열기</b>로 브라우저를 연 뒤 공유하거나, 아래 주소를 꾹 눌러 복사해 주세요.</p>'
+      + '<div class="send-url" id="sendUrlBox" aria-label="용돈기입장 웹 주소">' + KID_URL_HTML + '</div>'
       + '<h3 class="send-h">아이 폰 홈 화면에 추가하는 방법</h3>'
       + '<ul class="send-how">'
       +   '<li class="how-chrome"><b>안드로이드 (크롬) · 이렇게 해요</b>'
@@ -2158,6 +2164,9 @@
     $('#sheetTitle').textContent = '아이 폰에 보내 주기';
     var sb = $('#sheetBody');
     sb.innerHTML = sendKidSheetHTML();
+    var canShare = (typeof navigator.share === 'function');
+    var sbtn = $('#sendShareBtn'); if(sbtn) sbtn.hidden = !canShare;
+    var stip = $('#sendShareTip'); if(stip) stip.hidden = canShare;
     sb.scrollTop = 0;
     $('#sheet').hidden = false;
     document.body.style.overflow = 'hidden';
@@ -2183,7 +2192,7 @@
   }
   function shareKidUrl(){
     var data = {title:'용돈기입장', text: KID_SHARE_TEXT, url: KID_URL};
-    if(navigator.share){
+    if(typeof navigator.share === 'function'){
       try{
         var pr = navigator.share(data);
         if(pr && pr.then){
