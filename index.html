@@ -340,6 +340,9 @@
   .fb-item span{display:block;font-size:13px;color:var(--muted);line-height:1.45;margin-top:1px;word-break:keep-all}
   a.save-btn{text-decoration:none}
   .save-btn.quiet{border:1.6px solid var(--field);color:var(--navy);font-size:17px;min-height:50px}
+  .save-btn.send-open{min-height:60px;padding:8px 12px}
+  .send-open .send-lab{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.18;min-width:0}
+  .send-open .send-lab small{font-family:var(--f-body);font-weight:600;font-size:12.5px;color:var(--muted);letter-spacing:-.01em}
   .mail-addr-box{margin-top:10px;background:#fff;border:1.5px dashed var(--field);border-radius:14px;padding:10px 12px;text-align:center;font-weight:700;font-size:15px;color:var(--ink2);word-break:break-all;user-select:all;-webkit-user-select:all}
   .mail-note{font-size:13px;line-height:1.5;color:var(--muted);margin-top:10px;word-break:keep-all}
   .guide p{font-size:15px;line-height:1.6;color:var(--ink2);margin-bottom:12px;word-break:keep-all}
@@ -349,6 +352,27 @@
   .guide li i{font-style:normal;font-weight:800;color:var(--navy);background:#EEF4FB;border-radius:6px;padding:0 5px}
   .guide .guide-note{font-size:13.5px;color:var(--muted);background:#FBF7EE;border-radius:12px;padding:10px 12px;margin-bottom:14px}
   .guide .guide-ok{width:100%}
+
+  /* ---------- 아이 폰에 보내 주기 ---------- */
+  .send-hero{background:#EEF4FB;border:1.5px solid #C9DBF0;border-radius:18px;padding:13px 14px;margin-bottom:12px}
+  .send-hero p{font-size:15px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+  .send-hero .send-hero-t{font-family:var(--f-jua);font-weight:400;font-size:19px;line-height:1.3;color:var(--navy);margin-bottom:6px}
+  .send-hero .send-priv{margin-top:9px;background:#fff;border-radius:13px;padding:9px 12px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+  .send-hero .send-priv b{font-weight:800;color:var(--navy)}
+  .send-url{margin-bottom:10px;background:#fff;border:1.5px dashed var(--field);border-radius:14px;padding:12px;text-align:center;font-weight:700;font-size:13.5px;line-height:1.45;color:var(--navy);word-break:normal;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;letter-spacing:0}
+  .send-btns{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-bottom:16px}
+  .send-h{font-family:var(--f-jua);font-weight:400;font-size:17.5px;line-height:1.3;color:var(--ink);margin:0 2px 8px;word-break:keep-all}
+  .send-how{list-style:none;margin:0 0 11px;padding:0;display:flex;flex-direction:column;gap:8px}
+  .send-how li{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14.5px;line-height:1.55;color:var(--ink);word-break:keep-all}
+  .send-how li b{display:block;font-family:var(--f-jua);font-weight:400;font-size:16.5px;color:var(--navy);margin-bottom:2px}
+  .send-how li i{font-style:normal;font-weight:800;color:var(--navy);background:#EEF4FB;border-radius:6px;padding:0 6px;white-space:nowrap}
+  .send-how li strong{font-weight:800;color:var(--navy)}
+  .send-notes{list-style:none;margin:0 0 14px;padding:11px 13px 11px 12px;background:#FBF7EE;border-radius:13px;display:flex;flex-direction:column;gap:7px}
+  .send-notes li{position:relative;padding-left:13px;font-size:13.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+  .send-notes li::before{content:'';position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:#B9A98D}
+  .send-notes li b{font-weight:800;color:var(--ink2)}
+  .send-notes li i{font-style:normal;font-weight:800;color:var(--navy);background:#EEF4FB;border-radius:6px;padding:0 5px}
+  .send .send-ok{width:100%}
 
   /* ---------- tabbar ---------- */
   .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;background:rgba(255,253,247,.97);border-top:1.5px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(90,70,35,.07)}
@@ -944,6 +968,9 @@
       +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M4.5 8.5h15M9.5 8.5v12"/></svg>'
       +   '<span class="save-lab">빈 종이 양식 저장</span></button>'
       + '<p class="save-note">A4 세로(2480×3508) PNG로 저장해요. 인쇄할 때 크기는 ‘맞춤’으로 두면 딱 맞아요.</p>'
+      + '<button class="save-btn quiet send-open" type="button" data-act="open-send-kid" aria-haspopup="dialog">'
+      +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 3.6L3.6 10.3l5.6 2.3 2.3 5.6z"/><path d="M9.2 12.6L20.4 3.6"/></svg>'
+      +   '<span class="send-lab"><span>아이 폰에 보내 주기</span><small>피클 없이 웹 주소로 따로 써요</small></span></button>'
       + '<button class="link-btn" type="button" data-act="install-app">홈 화면에 앱처럼 추가하기</button>'
       + '</section>';
 
@@ -2071,6 +2098,84 @@
   })();
 
   // ======================================================================
+  //  아이 폰에 보내 주기 (피클 없이 웹 주소로 따로 쓰기)
+  // ======================================================================
+  var KID_URL = 'https://munjangnam.github.io/allowance-book/';
+  var KID_URL_HTML = 'https://munjangnam.github.io/<wbr>allowance-<wbr>book/'; // 주소 박스용: 글자 넣지 않는 줄바꿈 자리
+  var KID_SHARE_TEXT = '피클 없이 폰에 바로 추가해 쓸 수 있는 용돈기입장이에요!';
+  var ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5V3.8"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M6.2 11.8v6.4a2 2 0 0 0 2 2h7.6a2 2 0 0 0 2-2v-6.4"/></svg>';
+
+  function sendKidSheetHTML(){
+    return '<div class="send">'
+      + '<div class="send-hero">'
+      +   '<p class="send-hero-t">피클을 설치하지 않아도 쓸 수 있어요.</p>'
+      +   '<p>아래 웹 주소를 아이 폰으로 보내 주시면, 아이 폰에서 일반 용돈기입장 앱처럼 혼자 쓸 수 있어요.</p>'
+      +   '<p class="send-priv">모든 기록은 <b>아이 폰 안에만</b> 저장되고, 외부나 부모님 기기로 자동 전송되지 않아요.</p>'
+      + '</div>'
+      + '<div class="send-url" id="sendUrlBox" aria-label="용돈기입장 웹 주소">' + KID_URL_HTML + '</div>'
+      + '<div class="send-btns">'
+      +   '<button class="save-btn primary" type="button" data-act="share-kid-url">' + ICON_SHARE + '<span>링크 공유하기</span></button>'
+      +   '<button class="save-btn quiet" type="button" data-act="copy-kid-url">' + ICON_COPY + '<span>주소 복사</span></button>'
+      + '</div>'
+      + '<h3 class="send-h">아이 폰 홈 화면에 추가하는 방법</h3>'
+      + '<ul class="send-how">'
+      +   '<li><b>안드로이드 (크롬)</b>링크를 열고 오른쪽 위 <i>⋮</i> → <strong>홈 화면에 추가</strong></li>'
+      +   '<li><b>안드로이드 (삼성 인터넷)</b>링크를 열고 아래쪽 <i>≡</i> → <strong>현재 페이지 추가</strong> → <strong>홈 화면</strong></li>'
+      +   '<li><b>아이폰 (사파리)</b>링크를 열고 아래쪽 <i>공유(□↑)</i> → <strong>홈 화면에 추가</strong></li>'
+      + '</ul>'
+      + '<ul class="send-notes">'
+      +   '<li>카톡 안에서 열면 저장이 잘 안 될 수 있어요. <b>크롬 · 삼성 인터넷 · 사파리</b>로 열어 주세요.</li>'
+      +   '<li>한 달 정산이 끝나면 <i>저장하기</i> 버튼으로 <b>정산서 사진</b>을 받아 부모님께 보내면 돼요!</li>'
+      + '</ul>'
+      + '<button class="btn primary send-ok" type="button" data-act="close-sheet">알겠어요</button>'
+      + '</div>';
+  }
+  function openSendKid(){
+    F = null;
+    $('#sheetTitle').textContent = '아이 폰에 보내 주기';
+    var sb = $('#sheetBody');
+    sb.innerHTML = sendKidSheetHTML();
+    sb.scrollTop = 0;
+    $('#sheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function selectSendUrl(){
+    try{
+      var box = $('#sendUrlBox');
+      if(box && window.getSelection && document.createRange){
+        var rg = document.createRange();
+        rg.selectNodeContents(box);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(rg);
+      }
+    }catch(e){}
+  }
+  function copyKidUrl(){
+    copyPlainText(KID_URL).then(function(ok){
+      if(ok){ toast('주소를 복사했어요!'); return; }
+      selectSendUrl();
+      toast('주소를 꾹 눌러 복사해 주세요');
+    });
+  }
+  function shareKidUrl(){
+    var data = {title:'용돈기입장', text: KID_SHARE_TEXT, url: KID_URL};
+    if(navigator.share){
+      try{
+        var pr = navigator.share(data);
+        if(pr && pr.then){
+          pr.then(function(){ /* 공유 창을 띄웠어요 */ }, function(err){
+            if(err && err.name === 'AbortError') return; // 그냥 닫은 경우는 조용히
+            copyKidUrl(); // 공유를 못 쓰면 주소 복사로 도와줘요
+          });
+        }
+        return;
+      }catch(e){ /* 아래 복사로 */ }
+    }
+    copyKidUrl();
+  }
+
+  // ======================================================================
   //  이벤트
   // ======================================================================
   document.addEventListener('click', function(e){
@@ -2153,6 +2258,9 @@
     if(act === 'open-feedback'){ openShareSheet('feedback'); return; }
     if(act === 'copy-mail'){ copyMailAddr(el.dataset.which); return; }
     if(act === 'install-app'){ doInstall(); return; }
+    if(act === 'open-send-kid'){ openSendKid(); return; }
+    if(act === 'share-kid-url'){ shareKidUrl(); return; }
+    if(act === 'copy-kid-url'){ copyKidUrl(); return; }
     if(act === 'ask-unapprove'){
       openConfirm('도장을 다시 열까요?', '부모님 승인 도장과 다음 달 용돈 기록을 지워요.', '다시 열기', function(){
         STORE.remove(KEY.approval(S.month));
